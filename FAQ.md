@@ -8,7 +8,7 @@ It is anticipated that libneo4j-client will be of most benefit for implementing 
 
 ### Is libneo4j-client thread safe?
 
-Yes. All methods are re-entrant and there is no shared global state (aside from what OpenSSL has internally). Note, however, that the data structures are not multi-thread safe: you can't share the same connection, session or result stream between multiple threads without external synchronization.
+Yes. All methods are re-entrant and there is no shared global state (aside from what OpenSSL has internally). Note, however, that the data structures are not synchronized: you can't share the same connection, session or result stream between multiple threads without external synchronization.
 
 ### Does libneo4j-client re-use network connections?
 
