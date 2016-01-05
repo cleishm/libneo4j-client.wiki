@@ -1,20 +1,19 @@
-Frequently Asked Questions
---------------------------
+## Frequently Asked Questions
 
-1. **Is libneo4j-client a complete neo4j driver?**
+### Is libneo4j-client a complete neo4j driver?
 
 No. libneo4j-client aims to provide all the basic underpinnings required for communicating with a neo4j server, but it doesn't try to provide a complete driver experience. For example, a complete driver would likely provide high-level APIs for transactions, wrapping around "BEGIN", "COMMIT" and "ROLLBACK" statements.
 
 It is anticipated that libneo4j-client will be of most benefit for implementing complete drivers in other languages (which can call native C libraries), and thus providing higher-level abstractions will be better done in those languages.
 
-2. **Is libneo4j-client thread safe?**
+### Is libneo4j-client thread safe?
 
 Yes. All methods are re-entrant and there is no shared global state (aside from what OpenSSL has internally). Note, however, that the data structures are not multi-thread safe: you can't share the same connection, session or result stream between multiple threads without external synchronization.
 
-3. **Does libneo4j-client re-use network connections?**
+### Does libneo4j-client re-use network connections?
 
 No, but you can add your own pooling. As libneo4j-client has no global state, it doesn't save and re-use connections. Also, the protocol currently used by neo4j doesn't support a clear way to mark a session as concluded, and thus there is the real possibility to leak state between sessions. However, it is possible to provide your own connection factory (see `neo4j_config_set_connection_factory(...)` and `struct neo4j_connection_factory` to wrap the standard connection factory and thus re-use connections.
 
-4. **Does libneo4j-client pool memory?**
+### Does libneo4j-client pool memory?
 
 No, but you can add your own pooling. See `neo4j_config_set_memory_allocator(...)`.
