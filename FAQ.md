@@ -1,5 +1,3 @@
-## Frequently Asked Questions
-
 ### Is libneo4j-client a complete neo4j driver?
 
 No. libneo4j-client aims to provide all the basic underpinnings required for communicating with a neo4j server, but it doesn't try to provide a complete driver experience. For example, a complete driver would likely provide high-level APIs for transactions, wrapping around "BEGIN", "COMMIT" and "ROLLBACK" statements.
