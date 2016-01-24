@@ -1,4 +1,4 @@
-* Expose profile/plan metadata
+* ~~Expose profile/plan metadata~~
 * Windows OS support
 * CLI test cases
 * Support non-blocking IO
