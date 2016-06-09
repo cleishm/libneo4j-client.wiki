@@ -10,7 +10,7 @@ Yes. All methods are re-entrant and there is no shared global state (aside from 
 
 ### Does libneo4j-client re-use network connections?
 
-No, but you can add your own pooling. As libneo4j-client has no global state, it doesn't save and re-use connections. Also, the protocol currently used by neo4j doesn't support a clear way to mark a session as concluded, and thus there is the real possibility to leak state between sessions. However, it is possible to provide your own connection factory (see `neo4j_config_set_connection_factory(...)` and `struct neo4j_connection_factory` to wrap the standard connection factory and thus re-use connections.
+No, but you can add your own pooling. As libneo4j-client has no global state, it doesn't save and re-use connections. However, it is possible to provide your own connection factory (see `neo4j_config_set_connection_factory(...)` and `struct neo4j_connection_factory` to wrap the standard connection factory and thus re-use connections.
 
 ### Does libneo4j-client pool memory?
 
