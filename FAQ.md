@@ -2,9 +2,17 @@
 
 Absolutely. neo4j-client is designed to provide the best experience when working with Neo4j from the command line.
 
+### Does neo4j-client support multi-line input?
+
+Yes. neo4j-client will evaluate a cypher statement when the enter key is pressed after the terminating semicolon (`;`) is present. If there is no semicolon (`;`), then the enter key will start a new line.
+
 ### Can neo4j-client be scripted?
 
 Yes. neo4j-client provides a non-interactive (batch) mode that supports reading of input from a file (e.g. [movies.cyp](https://github.com/maxdemarzi/neo_visual_search/blob/master/data/movies.cyp)), specified using the `--source file` argument, or streamed in via stdin. The results will be written to stdout, or to a file specified using `--output file`. In non-interactive mode, the default format for results is CSV.
+
+### Does neo4j-client support transactions?
+
+Yes. Simply use the standard cypher statements `begin;`, `commit;` or `rollback;`. Use of nested transactions is possible only if supported by Neo4j server.
 
 ### Is libneo4j-client a complete neo4j driver?
 
